@@ -1,19 +1,19 @@
 {
-  "_id": 238,
-  "name": "BigHeadMode",
-  "modversion": "1.0.4",
-  "gameversion": "2026.5.1",
-  "loaderversion": "0.7.5",
-  "modtype": "Mod",
-  "author": "JillTheSomething",
-  "description": "A ChilloutVR mod to make people's heads big (or small).",
-  "searchtags": [
-    "head",
-    "fun"
-  ],
-  "requirements": [],
-  "downloadlink": "https://github.com/jll123567/BigHeadMode/releases/download/1.0.0/BigHeadMode.dll",
-  "sourcelink": "https://github.com/jll123567/BigHeadMode",
-  "changelog": "Fixed for 2026.5.1",
-  "embedcolor": "#32ff32"
+    "_id": 238,
+    "name": "BigHeadMode",
+    "modversion": "1.0.4",
+    "gameversion": "2026.5.1",
+    "loaderversion": "0.7.5",
+    "modtype": "Mod",
+    "author": "JillTheSomething",
+    "description": "A ChilloutVR mod to make people's heads big (or small).",
+    "searchtags": [
+        "head",
+        "fun"
+    ],
+    "requirements": [],
+    "downloadlink": "https://github.com/jll123567/BigHeadMode/releases/download/1.0.4/BigHeadMode.dll",
+    "sourcelink": "https://github.com/jll123567/BigHeadMode",
+    "changelog": "Fixed for 2026.5.1",
+    "embedcolor": "#32ff32"
 }
