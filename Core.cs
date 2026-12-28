@@ -18,7 +18,7 @@ namespace BigHeadMode
         public static bool Debug = false;
 
         /// <summary>
-        /// Set up melon prefs and icons for BTK.
+        /// Set up melon prefs and icons for QM.
         /// </summary>
         public override void OnInitializeMelon()
         {
@@ -27,7 +27,7 @@ namespace BigHeadMode
             ScaleRemote = MelonPreferences.CreateEntry<bool>("BigHeadMode", "ScaleRemote", true, "Scale Remote Player", "Scale remote player's heads.");
             Multipler = MelonPreferences.CreateEntry<float>("BigHeadMode", "Multiplier", 2.0f, "Multiplier", "What to grow/shrink the head by (shrinks using `headScale * 1/multiplier`.");
 
-            UI.LoadIcons(MelonAssembly.Assembly); // Init BTK buttons.
+            UI.LoadIcons(MelonAssembly.Assembly); // Init QM buttons.
             UI.CreateCategory();  
             if (Debug) LoggerInstance.Msg("BigHeadMode Initialized.");
         }
@@ -76,6 +76,7 @@ namespace BigHeadMode
                     playerList.Add(p);
                 }
             }
+            MelonLogger.Msg(playerList.Count);
             return playerList;
         }
 
@@ -91,9 +92,9 @@ namespace BigHeadMode
             {
                 try  // Because I'd rather fail quietly.
                 {
-                    //MelonLogger.Msg($"Scaling {p.Username} head by {multiplier}.");
-                    if (p.PlayerObject.transform.GetChild(2).childCount != 0) {  // Dont try to scale if avatar is not loaded, queue it up for when it is.
-                        GameObject avatar = p.PlayerObject.transform.GetChild(2).GetChild(0).gameObject;  // Get the head bone (in several steps).
+                    if (Debug) MelonLogger.Msg($"  Scaling {p.Username} head by {multiplier}.");
+                    if (p.PlayerObject.transform.Find("[PlayerAvatar]").childCount != 0) {  // Dont try to scale if avatar is not loaded, queue it up for when it is.
+                        GameObject avatar = p.PlayerObject.transform.Find("[PlayerAvatar]").GetChild(0).gameObject;  // Get the head bone (in several steps).
                         Animator animator = avatar.GetComponent<Animator>();
                         Transform headBone = animator.GetBoneTransform(HumanBodyBones.Head);
                         SetHeadSize(headBone, p.Uuid, multiplier); // Scale the head bone.
@@ -185,7 +186,7 @@ namespace BigHeadMode
         }
 
         /// <summary>
-        /// Scale heads up, for BTK.
+        /// Scale heads up, for QM.
         /// </summary>
         public static void BigHead()
         {
@@ -194,7 +195,7 @@ namespace BigHeadMode
         }
 
         /// <summary>
-        /// Scale heads down, for BTK.
+        /// Scale heads down, for QM.
         /// </summary>
         public static void SmallHead()
         {
@@ -203,7 +204,7 @@ namespace BigHeadMode
         }
 
         /// <summary>
-        /// Scale heads to zero, for BTK.
+        /// Scale heads to zero, for QM.
         /// </summary>
         public static void NoHead()
         {
